@@ -565,8 +565,7 @@ class ItemExceptionsUI
 
         // Check if custom groups exist to determine tab label
         $group_picker_post_id = (int) ($args['group_picker_post_id'] ?? 0);
-        $group_picker_term_id = (int) ($args['group_picker_term_id'] ?? 0);
-        $sparse_groups = $group_picker_post_id || $group_picker_term_id;
+        $sparse_groups = (bool) $group_picker_post_id;
         $has_custom_groups = $sparse_groups || !empty($this->data->agent_info['pp_group']);
         $roles_groups_label = $has_custom_groups ? __('Roles & Groups', 'press-permit-core') : __('Roles', 'press-permit-core');
         $search_placeholder = $has_custom_groups ? __('Search roles and groups...', 'press-permit-core') : __('Search roles...', 'press-permit-core');
@@ -627,13 +626,8 @@ class ItemExceptionsUI
                             data-op="<?php echo esc_attr($op); ?>"
                             data-for-item-type="<?php echo esc_attr($for_item_type); ?>"
                             data-agent-type="pp_group"
-                            data-exception-post="<?php echo esc_attr($group_picker_post_id); ?>"
-                            data-exception-term="<?php echo esc_attr($group_picker_term_id); ?>"
-                            <?php if ($group_picker_term_id) : ?>multiple<?php endif; ?>>
+                            data-exception-post="<?php echo esc_attr($group_picker_post_id); ?>">
                     </select>
-                    <?php if ($group_picker_term_id) : ?>
-                        <button type="button" class="button pp-add-selected-groups" disabled><?php esc_html_e('Add', 'press-permit-core'); ?></button>
-                    <?php endif; ?>
                 </div>
             <?php endif; ?>
             <!-- Filter Pills and Sort Controls (combined row) -->
@@ -660,15 +654,12 @@ class ItemExceptionsUI
                             <label for="pp-select-all-<?php echo esc_attr($op); ?>-<?php echo esc_attr($for_item_type); ?>"><?php esc_html_e('Select All', 'press-permit-core'); ?></label>
                         </div>
                         <div class="pp-bulk-actions">
-                            <span class="pp-bulk-action-hint click" data-toggle="tooltip" data-placement="top">
-                                <select class="pp-bulk-action-select" aria-label="<?php esc_attr_e('Bulk Actions', 'press-permit-core'); ?>">
-                                    <option value=""><?php esc_html_e('Bulk Actions', 'press-permit-core'); ?></option>
-                                    <option value="enable"><?php esc_html_e('Set to Enabled', 'press-permit-core'); ?></option>
-                                    <option value="block"><?php esc_html_e('Set to Blocked', 'press-permit-core'); ?></option>
-                                    <option value="default"><?php esc_html_e('Set to Default', 'press-permit-core'); ?></option>
-                                </select>
-                                <span class="tooltip-text" role="tooltip"><span><?php esc_html_e('Select a bulk action for selected roles / groups', 'press-permit-core'); ?></span><i></i></span>
-                            </span>
+                            <select class="pp-bulk-action-select" aria-label="<?php esc_attr_e('Bulk Actions', 'press-permit-core'); ?>">
+                                <option value=""><?php esc_html_e('Bulk Actions', 'press-permit-core'); ?></option>
+                                <option value="enable"><?php esc_html_e('Set to Enabled', 'press-permit-core'); ?></option>
+                                <option value="block"><?php esc_html_e('Set to Blocked', 'press-permit-core'); ?></option>
+                                <option value="default"><?php esc_html_e('Set to Default', 'press-permit-core'); ?></option>
+                            </select>
                             <button type="button" class="button pp-bulk-apply"><?php esc_html_e('Apply', 'press-permit-core'); ?></button>
                         </div>
                         <div class="pp-bulk-counter">
@@ -884,16 +875,13 @@ class ItemExceptionsUI
                         <label for="pp-select-all-users-<?php echo esc_attr($op); ?>-<?php echo esc_attr($for_item_type); ?>"><?php esc_html_e('Select All', 'press-permit-core'); ?></label>
                     </div>
                     <div class="pp-bulk-actions">
-                        <span class="pp-bulk-action-hint click" data-toggle="tooltip" data-placement="top">
-                            <select class="pp-bulk-action-select" aria-label="<?php esc_attr_e('Bulk Actions', 'press-permit-core'); ?>">
-                                <option value=""><?php esc_html_e('Bulk Actions', 'press-permit-core'); ?></option>
-                                <option value="enable"><?php esc_html_e('Set to Enabled', 'press-permit-core'); ?></option>
-                                <option value="block"><?php esc_html_e('Set to Blocked', 'press-permit-core'); ?></option>
-                                <option value="default"><?php esc_html_e('Set to Default', 'press-permit-core'); ?></option>
-                                <option value="remove"><?php esc_html_e('Remove Selected', 'press-permit-core'); ?></option>
-                            </select>
-                            <span class="tooltip-text" role="tooltip"><span><?php esc_html_e('Select a bulk action for selected users', 'press-permit-core'); ?></span><i></i></span>
-                        </span>
+                        <select class="pp-bulk-action-select" aria-label="<?php esc_attr_e('Bulk Actions', 'press-permit-core'); ?>">
+                            <option value=""><?php esc_html_e('Bulk Actions', 'press-permit-core'); ?></option>
+                            <option value="enable"><?php esc_html_e('Set to Enabled', 'press-permit-core'); ?></option>
+                            <option value="block"><?php esc_html_e('Set to Blocked', 'press-permit-core'); ?></option>
+                            <option value="default"><?php esc_html_e('Set to Default', 'press-permit-core'); ?></option>
+                            <option value="remove"><?php esc_html_e('Remove Selected', 'press-permit-core'); ?></option>
+                        </select>
                         <button type="button" class="button pp-bulk-apply"><?php esc_html_e('Apply', 'press-permit-core'); ?></button>
                     </div>
                     <div class="pp-bulk-counter">

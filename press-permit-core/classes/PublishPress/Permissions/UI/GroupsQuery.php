@@ -246,12 +246,8 @@ class GroupQuery
                 break;
 
             default:
-                $this->query_orderby = "ORDER BY CASE
-                    WHEN metagroup_type = 'wp_role' AND metagroup_id IN ('wp_anon', 'wp_auth', 'wp_all') THEN 3
-                    WHEN metagroup_type = 'wp_role' THEN 1
-                    WHEN metagroup_type = 'rvy_notice' THEN 4
-                    ELSE 2
-                END, group_name $order, ID ASC";  // phpcs:ignore WordPress.DB.PreparedSQL.InterpolatedNotPrepared
+                $orderby = 'group_name';
+                $this->query_orderby = "ORDER BY metagroup_type ASC, $orderby $order";  // phpcs:ignore WordPress.DB.PreparedSQL.InterpolatedNotPrepared
                 break;
         }
 
